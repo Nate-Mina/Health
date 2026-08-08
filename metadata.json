@@ -1,0 +1,8 @@
+{
+  "name": "Dom-I-Nately Health",
+  "description": "Clinical male wellness & evidence-based health informatics platform analyzing erectile dysfunction science, testosterone modulation, hypertrophy protocols, and supplement safety.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
