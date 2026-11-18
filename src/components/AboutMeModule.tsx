@@ -10,16 +10,16 @@ export const AboutMeModule: React.FC = () => {
 
   const socialLinks = [
     {
-      name: 'Beacons Profile Hub',
-      category: 'Creator Hub',
-      handle: 'beacons.ai/p_c/aboutme',
-      url: 'https://beacons.ai/p_c/aboutme',
+      name: 'Portfolio & CV (Link-in-Bio)',
+      category: 'Link-in-Bio & About Me',
+      handle: 'nate-mina.github.io/Portfolio-CV',
+      url: 'https://nate-mina.github.io/Portfolio-CV/',
       color: 'from-purple-600 to-indigo-600',
       badgeColor: 'bg-purple-500/10 text-purple-300 border-purple-500/30',
-      description: 'Official Beacons Creator link tree & media profile hub',
+      description: 'Official all-in-one link-in-bio, CV, and about me portfolio hub',
       icon: (
         <div className="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center font-black font-mono text-xs border border-purple-400/30">
-          p_c
+          CV
         </div>
       )
     },
@@ -158,13 +158,13 @@ export const AboutMeModule: React.FC = () => {
               <span>Nathaniel Mina • Official Profile Hub</span>
             </span>
             <a
-              href="https://beacons.ai/p_c/aboutme"
+              href="https://nate-mina.github.io/Portfolio-CV/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 bg-purple-500/20 text-purple-300 border border-purple-500/40 px-3.5 py-1.5 rounded-full text-xs font-mono font-bold hover:bg-purple-500/30 transition"
             >
               <Sparkles className="w-3.5 h-3.5 text-purple-300" />
-              <span>beacons.ai/p_c/aboutme ↗</span>
+              <span>nate-mina.github.io/Portfolio-CV ↗</span>
             </a>
           </div>
 
@@ -180,13 +180,13 @@ export const AboutMeModule: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2.5">
               <a
-                href="https://beacons.ai/p_c/aboutme"
+                href="https://nate-mina.github.io/Portfolio-CV/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs font-mono transition shadow-md"
               >
                 <Sparkles className="w-4 h-4 text-purple-200" />
-                <span>Beacons Hub</span>
+                <span>Portfolio & CV Hub</span>
                 <ExternalLink className="w-3.5 h-3.5 text-purple-200" />
               </a>
 
@@ -234,9 +234,9 @@ export const AboutMeModule: React.FC = () => {
               </a>
             </div>
             <div className="bg-stone-900/80 border border-stone-800 p-3 rounded-2xl">
-              <span className="text-stone-400 text-[10px] uppercase block">Beacons Link Tree</span>
-              <a href="https://beacons.ai/p_c/aboutme" target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:underline font-bold text-sm">
-                beacons.ai/p_c/aboutme
+              <span className="text-stone-400 text-[10px] uppercase block">Portfolio & Link-in-Bio</span>
+              <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:underline font-bold text-sm truncate block">
+                nate-mina.github.io/Portfolio-CV
               </a>
             </div>
             <div className="bg-stone-900/80 border border-stone-800 p-3 rounded-2xl">
@@ -282,7 +282,7 @@ export const AboutMeModule: React.FC = () => {
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Socials & Beacons (p_c)</span>
+            <span>Socials & Portfolio-CV</span>
           </button>
           <button
             onClick={() => setActiveSubTab('tech')}
@@ -298,30 +298,30 @@ export const AboutMeModule: React.FC = () => {
         </div>
       </div>
 
-      {/* SUBSECTION 1: Social Links & Beacons Creator Hub */}
+      {/* SUBSECTION 1: Social Links & Portfolio-CV Link-in-Bio Hub */}
       {(activeSubTab === 'all' || activeSubTab === 'socials') && (
         <div className="space-y-6 bg-gradient-to-br from-slate-950 via-slate-900 to-purple-950 p-6 sm:p-8 rounded-3xl border border-purple-900/40 text-white shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-purple-900/50 pb-6">
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-purple-300 bg-purple-500/10 px-3 py-1 rounded-full border border-purple-500/30">
                 <Sparkles className="w-3.5 h-3.5 text-purple-300" />
-                <span>Featured Subsection • Beacons Creator Hub & Social Networks</span>
+                <span>Featured Subsection • Portfolio-CV Link-in-Bio & Social Networks</span>
               </div>
               <h2 className="text-2xl font-serif font-bold text-white pt-1">
-                Social Profiles, Content Channels & Media Hub
+                Social Profiles, Content Channels & Portfolio Hub
               </h2>
               <p className="text-xs text-stone-300 max-w-2xl leading-relaxed">
-                Connect with Nathaniel Mina across social media networks, video channels, business pages, and the official Beacons creator profile hub at <strong className="text-purple-300 font-mono">beacons.ai/p_c/aboutme</strong>.
+                Connect with Nathaniel Mina across social media networks, video channels, business pages, and the official all-in-one link-in-bio and about me hub at <strong className="text-purple-300 font-mono">nate-mina.github.io/Portfolio-CV</strong>.
               </p>
             </div>
 
             <a
-              href="https://beacons.ai/p_c/aboutme"
+              href="https://nate-mina.github.io/Portfolio-CV/"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-purple-500 to-indigo-600 hover:from-purple-400 hover:to-indigo-500 text-white font-bold px-5 py-3 rounded-2xl text-xs transition shrink-0 shadow-lg"
             >
-              <span>Visit Beacons.ai/p_c/aboutme</span>
+              <span>Visit Portfolio & CV (Link-in-Bio)</span>
               <ExternalLink className="w-4 h-4 text-white" />
             </a>
           </div>
@@ -478,13 +478,13 @@ export const AboutMeModule: React.FC = () => {
 
             <div className="pt-2">
               <a
-                href="https://beacons.ai/p_c/aboutme"
+                href="https://nate-mina.github.io/Portfolio-CV/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-purple-900 hover:bg-purple-800 text-purple-100 font-bold px-5 py-3 rounded-2xl text-xs transition shadow-sm w-full justify-center"
               >
                 <Sparkles className="w-4 h-4 text-purple-300" />
-                <span>Explore Media & Content Hub</span>
+                <span>Explore Portfolio-CV (Link-in-Bio & About Me)</span>
                 <ExternalLink className="w-3.5 h-3.5 text-purple-300" />
               </a>
             </div>
@@ -503,19 +503,19 @@ export const AboutMeModule: React.FC = () => {
             Explore Nathaniel Mina's Web Ecosystem
           </h3>
           <p className="text-xs text-stone-600 max-w-2xl leading-relaxed">
-            Visit my central technology portal at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-bold underline">www.purecomp.net</a>, my creator hub at <a href="https://beacons.ai/p_c/aboutme" target="_blank" rel="noopener noreferrer" className="text-purple-900 font-bold underline">beacons.ai/p_c/aboutme</a>, or my GitHub repository at <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-stone-900 font-bold underline">github.com/Nate-Mina</a>.
+            Visit my central technology portal at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-bold underline">www.purecomp.net</a>, my all-in-one link-in-bio & about me hub at <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="text-purple-900 font-bold underline">nate-mina.github.io/Portfolio-CV</a>, or my GitHub repository at <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-stone-900 font-bold underline">github.com/Nate-Mina</a>.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <a
-            href="https://beacons.ai/p_c/aboutme"
+            href="https://nate-mina.github.io/Portfolio-CV/"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-purple-900 hover:bg-purple-800 text-white font-bold px-5 py-3 rounded-2xl text-xs transition shadow-sm flex items-center gap-2"
           >
             <Sparkles className="w-4 h-4 text-purple-200" />
-            <span>Beacons Hub (p_c)</span>
+            <span>Portfolio & CV Hub</span>
           </a>
           <a
             href="https://www.purecomp.net"

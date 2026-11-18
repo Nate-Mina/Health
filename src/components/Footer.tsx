@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldCheck, HeartPulse, FileText, Mail, Github, User, ExternalLink, Globe } from 'lucide-react';
+import { ShieldCheck, HeartPulse, FileText, Mail, Github, User, ExternalLink, Globe, Sparkles } from 'lucide-react';
 
 interface FooterProps {
   setActiveTab: (tab: string) => void;
@@ -24,6 +24,17 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openProtocolModal 
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
+              <a 
+                href="https://nate-mina.github.io/Portfolio-CV/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 bg-purple-900/40 hover:bg-purple-900/70 text-purple-300 border border-purple-500/40 px-3.5 py-2 rounded-xl transition font-bold"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                <span>Portfolio & CV Hub</span>
+                <ExternalLink className="w-3 h-3 text-purple-300" />
+              </a>
+
               <a 
                 href="mailto:nate@purecomp.onmicrosoft.com"
                 className="inline-flex items-center gap-1.5 bg-stone-900 hover:bg-stone-800 text-amber-300 border border-stone-700 px-3.5 py-2 rounded-xl transition"
@@ -65,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openProtocolModal 
           </div>
 
           <p className="text-xs text-stone-300 leading-relaxed max-w-4xl">
-            Hi, I'm <strong className="text-white">Nathaniel Mina</strong> — an AI engineer, entrepreneur, learner, teacher, businessman, content creator, and musician. I specialize in AI tech and other technology solutions, software systems, and health informatics. For my technology applications, visit <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline font-bold">www.purecomp.net</a>. You can also view my research publication <a href="https://gemini.google.com/share/adca0beb7fc6?skid=92cc7c01-cf12-4d67-b8db-3810a08d75b5" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:underline font-bold">Top Reasons People Use Supplements</a>, visit <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline font-bold">GitHub (github.com/Nate-Mina)</a>, or reach me directly at <a href="mailto:nate@purecomp.onmicrosoft.com" className="text-amber-300 hover:underline">nate@purecomp.onmicrosoft.com</a>.
+            Hi, I'm <strong className="text-white">Nathaniel Mina</strong> — an AI engineer, entrepreneur, learner, teacher, businessman, content creator, and musician. I specialize in AI tech and other technology solutions, software systems, and health informatics. For my link-in-bio & about me portfolio, visit <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="text-purple-300 hover:underline font-bold">nate-mina.github.io/Portfolio-CV</a>. For my technology applications, visit <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:underline font-bold">www.purecomp.net</a>. You can also view my research publication <a href="https://gemini.google.com/share/adca0beb7fc6?skid=92cc7c01-cf12-4d67-b8db-3810a08d75b5" target="_blank" rel="noopener noreferrer" className="text-amber-300 hover:underline font-bold">Top Reasons People Use Supplements</a>, visit <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:underline font-bold">GitHub (github.com/Nate-Mina)</a>, or reach me directly at <a href="mailto:nate@purecomp.onmicrosoft.com" className="text-amber-300 hover:underline">nate@purecomp.onmicrosoft.com</a>.
           </p>
         </div>
 
@@ -150,6 +161,12 @@ export const Footer: React.FC<FooterProps> = ({ setActiveTab, openProtocolModal 
           <div>
             <h4 className="text-white font-bold text-xs uppercase tracking-widest mb-4">Web Platforms & Quality</h4>
             <ul className="space-y-2.5 text-xs text-stone-400">
+              <li className="flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="hover:text-purple-300 transition font-bold">
+                  Portfolio & CV (Link-in-Bio)
+                </a>
+              </li>
               <li className="flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 text-emerald-400" />
                 <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="hover:text-emerald-300 transition font-bold">
