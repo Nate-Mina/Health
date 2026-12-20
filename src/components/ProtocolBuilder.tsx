@@ -115,8 +115,8 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-3xl max-w-3xl w-full border border-stone-200 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col my-8">
+    <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl max-w-3xl w-full border border-stone-200 dark:border-stone-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col my-8">
         {/* Modal Header */}
         <div className="bg-emerald-950 text-white p-6 flex items-center justify-between border-b border-emerald-800">
           <div className="flex items-center gap-2.5">
@@ -137,16 +137,16 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
         {/* Modal Content */}
         <div className="p-6 sm:p-8 overflow-y-auto space-y-6 custom-scrollbar">
           {/* User Input Choices */}
-          <div className="space-y-4 bg-stone-50 p-5 rounded-2xl border border-stone-200">
-            <h4 className="font-bold text-stone-900 text-xs uppercase tracking-wider">Step 1: Define Patient Profile & Targets</h4>
+          <div className="space-y-4 bg-stone-50 dark:bg-stone-950/70 p-5 rounded-2xl border border-stone-200 dark:border-stone-800">
+            <h4 className="font-bold text-stone-900 dark:text-stone-100 text-xs uppercase tracking-wider">Step 1: Define Patient Profile & Targets</h4>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <label className="font-bold text-stone-700 block mb-1">Primary Clinical Goal:</label>
+                <label className="font-bold text-stone-700 dark:text-stone-300 block mb-1">Primary Clinical Goal:</label>
                 <select 
                   value={goal}
                   onChange={(e) => setGoal(e.target.value as any)}
-                  className="w-full p-2.5 bg-white border border-stone-200 rounded-xl font-medium focus:outline-none focus:border-emerald-800"
+                  className="w-full p-2.5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 rounded-xl font-medium focus:outline-none focus:border-emerald-800 dark:focus:border-emerald-500"
                 >
                   <option value="hybrid">Comprehensive Hybrid (Vascular + Hormone + Muscle)</option>
                   <option value="ed">Vascular ED & Erection Mechanics</option>
@@ -156,11 +156,11 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
               </div>
 
               <div>
-                <label className="font-bold text-stone-700 block mb-1">HPA Stress & Cortisol Level:</label>
+                <label className="font-bold text-stone-700 dark:text-stone-300 block mb-1">HPA Stress & Cortisol Level:</label>
                 <select 
                   value={stressLevel}
                   onChange={(e) => setStressLevel(e.target.value as any)}
-                  className="w-full p-2.5 bg-white border border-stone-200 rounded-xl font-medium focus:outline-none focus:border-emerald-800"
+                  className="w-full p-2.5 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-900 dark:text-stone-100 rounded-xl font-medium focus:outline-none focus:border-emerald-800 dark:focus:border-emerald-500"
                 >
                   <option value="high">High Cortisol / Chronic Stress / Sleep Deficit</option>
                   <option value="low">Low Stress / Eugonadal Baseline</option>
@@ -173,9 +173,9 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
                   id="trained"
                   checked={isTrained}
                   onChange={(e) => setIsTrained(e.target.checked)}
-                  className="rounded text-emerald-800 focus:ring-emerald-800 w-4 h-4"
+                  className="rounded text-emerald-800 focus:ring-emerald-800 w-4 h-4 accent-emerald-600"
                 />
-                <label htmlFor="trained" className="font-bold text-stone-700">Resistance-Trained Athlete</label>
+                <label htmlFor="trained" className="font-bold text-stone-700 dark:text-stone-300">Resistance-Trained Athlete</label>
               </div>
 
               <div className="flex items-center gap-2 pt-2">
@@ -184,25 +184,25 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
                   id="nitrate"
                   checked={nitrateUser}
                   onChange={(e) => setNitrateUser(e.target.checked)}
-                  className="rounded text-red-600 focus:ring-red-600 w-4 h-4"
+                  className="rounded text-red-600 focus:ring-red-600 w-4 h-4 accent-red-600"
                 />
-                <label htmlFor="nitrate" className="font-bold text-red-800">Takes Prescription Nitrates / Nitroglycerin</label>
+                <label htmlFor="nitrate" className="font-bold text-red-800 dark:text-red-400">Takes Prescription Nitrates / Nitroglycerin</label>
               </div>
             </div>
           </div>
 
           {/* Generated Protocol Results */}
           <div className="space-y-4">
-            <h4 className="font-serif font-bold text-lg text-stone-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-600" />
+            <h4 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
               <span>Calibrated Evidence Protocol</span>
             </h4>
 
             {protocolData.warnings.length > 0 && (
-              <div className="bg-red-50 border border-red-200 p-4 rounded-2xl space-y-2">
+              <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800/60 p-4 rounded-2xl space-y-2">
                 {protocolData.warnings.map((w, i) => (
-                  <p key={i} className="text-xs font-bold text-red-800 flex items-start gap-2">
-                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-600" />
+                  <p key={i} className="text-xs font-bold text-red-800 dark:text-red-300 flex items-start gap-2">
+                    <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
                     <span>{w}</span>
                   </p>
                 ))}
@@ -211,21 +211,21 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
 
             <div className="space-y-3">
               {protocolData.list.map((item, idx) => (
-                <div key={idx} className="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-2xs hover:border-emerald-700/40 transition">
+                <div key={idx} className="bg-white dark:bg-stone-950/70 p-4 rounded-2xl border border-stone-200/80 dark:border-stone-800 shadow-2xs hover:border-emerald-700/40 dark:hover:border-emerald-600/50 transition">
                   <div className="flex items-start justify-between gap-2 mb-1">
-                    <h5 className="font-bold text-stone-900 text-sm">{item.agent}</h5>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    <h5 className="font-bold text-stone-900 dark:text-stone-100 text-sm">{item.agent}</h5>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-transparent dark:border-emerald-800/50">
                       {item.evidenceGrade}
                     </span>
                   </div>
-                  <p className="text-xs font-bold text-amber-800 font-mono mb-1">Dose: {item.dose} | Timing: {item.timing}</p>
-                  <p className="text-xs text-stone-600">{item.rationale}</p>
+                  <p className="text-xs font-bold text-amber-800 dark:text-amber-300 font-mono mb-1">Dose: {item.dose} | Timing: {item.timing}</p>
+                  <p className="text-xs text-stone-600 dark:text-stone-400">{item.rationale}</p>
                 </div>
               ))}
             </div>
 
             {/* Lifestyle Foundation */}
-            <div className="bg-emerald-950 text-white p-5 rounded-2xl text-xs space-y-2">
+            <div className="bg-emerald-950 text-white p-5 rounded-2xl border border-emerald-900 text-xs space-y-2">
               <span className="font-serif font-bold text-sm text-amber-300 block">Foundational Lifestyle Mandates:</span>
               <ul className="list-disc list-inside text-emerald-100/90 space-y-1">
                 <li><strong>150+ mins/week Aerobic Training:</strong> Lowers vascular endothelial resistance.</li>
@@ -237,13 +237,13 @@ export const ProtocolBuilder: React.FC<ProtocolBuilderProps> = ({ isOpen, onClos
         </div>
 
         {/* Modal Footer */}
-        <div className="p-6 bg-stone-50 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-[11px] text-stone-500 italic">
+        <div className="p-6 bg-stone-50 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-[11px] text-stone-500 dark:text-stone-400 italic">
             All recommendations reflect published double-blind RCT threshold dosages.
           </p>
           <button
             onClick={handleCopy}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-stone-900 hover:bg-stone-800 text-white font-bold text-xs px-5 py-3 rounded-xl transition"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 bg-stone-900 dark:bg-emerald-800 hover:bg-stone-800 dark:hover:bg-emerald-700 text-white font-bold text-xs px-5 py-3 rounded-xl transition"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-amber-400" />}
             <span>{copied ? 'Copied to Clipboard!' : 'Copy Summary Report'}</span>

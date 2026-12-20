@@ -9,21 +9,21 @@ export const SafetyModule: React.FC = () => {
   return (
     <section className="mb-16 space-y-12">
       {/* Section Header with Laboratory Quality Image */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-2xs">
-        <div className="md:col-span-2 border-l-4 border-red-600 pl-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 px-3 py-1 rounded-full mb-2">
-            <AlertTriangle className="w-3.5 h-3.5 text-red-600" />
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs transition-colors">
+        <div className="md:col-span-2 border-l-4 border-red-600 dark:border-red-500 pl-4">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-800 dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-3 py-1 rounded-full mb-2 border border-transparent dark:border-red-800/50">
+            <AlertTriangle className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
             Module IV • Quality Control & Regulatory Audit
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 dark:text-stone-100">
             Pharmaceutical Adulteration & Review Distortion
           </h2>
-          <p className="text-stone-600 text-base mt-2 max-w-3xl leading-relaxed">
+          <p className="text-stone-600 dark:text-stone-400 text-base mt-2 max-w-3xl leading-relaxed">
             Exposing consumer fraud, FDA enforcement data, undisclosed prescription drug contamination, and the critical cardiovascular warning window.
           </p>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-xs h-48 md:h-full max-h-56">
+        <div className="rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-xs h-48 md:h-full max-h-56">
           <img 
             src={IMAGE_ASSETS.safetyLabImg} 
             alt="Pharmaceutical Mass Spectrometry Supplement Contamination Testing" 
@@ -145,30 +145,30 @@ export const SafetyModule: React.FC = () => {
       {/* FDA Tainted Products Database & Retail Sampling Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         {/* FDA Audit Box */}
-        <div className="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs flex flex-col justify-between">
+        <div className="bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xs flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-red-800 bg-red-50 px-3 py-1 rounded-full mb-4">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase text-red-800 dark:text-red-300 bg-red-50 dark:bg-red-950/60 px-3 py-1 rounded-full mb-4 border border-transparent dark:border-red-800/50">
               <ShieldAlert className="w-3.5 h-3.5" />
               FDA Tainted Supplement Audit
             </div>
 
-            <h3 className="font-serif font-bold text-2xl text-stone-900 mb-3">
+            <h3 className="font-serif font-bold text-2xl text-stone-900 dark:text-stone-100 mb-3">
               45.5% of Tainted Supplements target Sexual Enhancement
             </h3>
 
-            <p className="text-xs text-stone-600 leading-relaxed mb-6">
-              Out of 776 total tainted dietary supplements flagged by the FDA, <strong className="text-stone-900">353 products</strong> were marketed specifically for sexual enhancement.
+            <p className="text-xs text-stone-600 dark:text-stone-400 leading-relaxed mb-6">
+              Out of 776 total tainted dietary supplements flagged by the FDA, <strong className="text-stone-900 dark:text-stone-100">353 products</strong> were marketed specifically for sexual enhancement.
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-6">
-              <div className="bg-red-50 p-4 rounded-2xl border border-red-100 text-center">
-                <p className="text-3xl font-black font-serif text-red-800">65.7%</p>
-                <p className="text-[10px] font-bold text-red-900 uppercase mt-1">Retail Shelf Contamination Rate</p>
+              <div className="bg-red-50 dark:bg-red-950/40 p-4 rounded-2xl border border-red-100 dark:border-red-900/50 text-center">
+                <p className="text-3xl font-black font-serif text-red-800 dark:text-red-400">65.7%</p>
+                <p className="text-[10px] font-bold text-red-900 dark:text-red-300 uppercase mt-1">Retail Shelf Contamination Rate</p>
               </div>
 
-              <div className="bg-amber-50 p-4 rounded-2xl border border-amber-100 text-center">
-                <p className="text-3xl font-black font-serif text-amber-800">44.5%</p>
-                <p className="text-[10px] font-bold text-amber-900 uppercase mt-1">Spiked with 2+ Hidden Drugs</p>
+              <div className="bg-amber-50 dark:bg-amber-950/40 p-4 rounded-2xl border border-amber-100 dark:border-amber-900/50 text-center">
+                <p className="text-3xl font-black font-serif text-amber-800 dark:text-amber-400">44.5%</p>
+                <p className="text-[10px] font-bold text-amber-900 dark:text-amber-300 uppercase mt-1">Spiked with 2+ Hidden Drugs</p>
               </div>
             </div>
           </div>
@@ -242,34 +242,34 @@ export const SafetyModule: React.FC = () => {
       </div>
 
       {/* Quality Audit Checklist */}
-      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs">
-        <h3 className="font-serif font-bold text-xl text-stone-900 mb-4 flex items-center gap-2">
-          <ShieldCheck className="w-5 h-5 text-emerald-800" />
+      <div className="bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xs">
+        <h3 className="font-serif font-bold text-xl text-stone-900 dark:text-stone-100 mb-4 flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
           <span>Dom-I-Nately Quality Verification Protocol</span>
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-          <div className="flex items-start gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-100">
-            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 bg-stone-50 dark:bg-stone-950/70 p-4 rounded-2xl border border-stone-100 dark:border-stone-800">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-stone-900 block font-bold mb-0.5">3rd Party Batch Testing</strong>
-              <p className="text-stone-600">Demand NSF Certified for Sport, Informed Sport, or USP certification seals on all bottles.</p>
+              <strong className="text-stone-900 dark:text-stone-100 block font-bold mb-0.5">3rd Party Batch Testing</strong>
+              <p className="text-stone-600 dark:text-stone-400">Demand NSF Certified for Sport, Informed Sport, or USP certification seals on all bottles.</p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-100">
-            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 bg-stone-50 dark:bg-stone-950/70 p-4 rounded-2xl border border-stone-100 dark:border-stone-800">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-stone-900 block font-bold mb-0.5">Full Label Transparency</strong>
-              <p className="text-stone-600">Avoid "Proprietary Blends" that obscure individual ingredient milligram dosages.</p>
+              <strong className="text-stone-900 dark:text-stone-100 block font-bold mb-0.5">Full Label Transparency</strong>
+              <p className="text-stone-600 dark:text-stone-400">Avoid "Proprietary Blends" that obscure individual ingredient milligram dosages.</p>
             </div>
           </div>
 
-          <div className="flex items-start gap-3 bg-stone-50 p-4 rounded-2xl border border-stone-100">
-            <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 bg-stone-50 dark:bg-stone-950/70 p-4 rounded-2xl border border-stone-100 dark:border-stone-800">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 dark:text-emerald-400 shrink-0 mt-0.5" />
             <div>
-              <strong className="text-stone-900 block font-bold mb-0.5">Clinical Threshold Matching</strong>
-              <p className="text-stone-600">Verify active ingredient quantities match verified dosages in published RCTs.</p>
+              <strong className="text-stone-900 dark:text-stone-100 block font-bold mb-0.5">Clinical Threshold Matching</strong>
+              <p className="text-stone-600 dark:text-stone-400">Verify active ingredient quantities match verified dosages in published RCTs.</p>
             </div>
           </div>
         </div>

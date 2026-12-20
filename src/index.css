@@ -1,6 +1,15 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
+  html {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     font-family: 'Plus Jakarta Sans', sans-serif;
   }
@@ -18,10 +27,19 @@
 .custom-scrollbar::-webkit-scrollbar-track {
   background: #F4F1EA;
 }
+.dark .custom-scrollbar::-webkit-scrollbar-track {
+  background: #0c0a09;
+}
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #C8B29B;
   border-radius: 9999px;
 }
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #44403c;
+}
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #A88F74;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #57534e;
 }

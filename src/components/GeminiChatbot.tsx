@@ -85,6 +85,13 @@ I can answer your questions about:
         }),
       });
 
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Live AI chat requires the server backend, which is not active on static GitHub Pages hosting. All interactive modules, charts, clinical bibliography, VitalStats portal, and Protocol Advisor work fully here.'
+        );
+      }
+
       const data = await res.json();
 
       if (!res.ok) {
@@ -105,7 +112,7 @@ I can answer your questions about:
       const errorMsg: Message = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
-        content: `⚠️ **Clinical AI Connection Notice:** ${err.message || 'Unable to complete request.'}\n\nPlease verify that your \`GEMINI_API_KEY\` is configured in Settings > Secrets.`,
+        content: `⚠️ **Clinical AI Connection Notice:** ${err.message || 'Unable to complete request.'}`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       };
       setMessages((prev) => [...prev, errorMsg]);
@@ -128,8 +135,8 @@ I can answer your questions about:
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-hidden">
-      <div className="bg-white rounded-3xl max-w-4xl w-full border border-stone-200 shadow-2xl overflow-hidden h-[90vh] flex flex-col my-auto">
+    <div className="fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+      <div className="bg-white dark:bg-stone-900 rounded-3xl max-w-4xl w-full border border-stone-200 dark:border-stone-800 shadow-2xl overflow-hidden h-[90vh] flex flex-col my-auto">
         
         {/* Chat Header */}
         <div className="bg-emerald-950 text-white p-4 sm:p-5 flex items-center justify-between border-b border-emerald-800 shrink-0">
@@ -175,40 +182,40 @@ I can answer your questions about:
         </div>
 
         {/* Disclaimer Banner inside Chat */}
-        <div className="bg-amber-50/90 border-b border-amber-200/80 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-900 shrink-0">
-          <ShieldAlert className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+        <div className="bg-amber-50/90 dark:bg-amber-950/40 border-b border-amber-200/80 dark:border-amber-800/50 px-4 py-2.5 flex items-start gap-2.5 text-xs text-amber-900 dark:text-amber-200 shrink-0">
+          <ShieldAlert className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="leading-snug">
             <strong className="font-bold">Clinical Advice Notice:</strong> Backed by peer-reviewed RCTs and PubMed literature. This AI is an informational guide and is <strong className="underline">NOT provided by a practicing doctor</strong>. Consult a physician for medical diagnosis.
           </p>
         </div>
 
         {/* Message History Thread */}
-        <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 custom-scrollbar bg-stone-50/50">
+        <div className="flex-1 p-4 sm:p-6 overflow-y-auto space-y-4 custom-scrollbar bg-stone-50/50 dark:bg-stone-950/70">
           {messages.map((msg) => (
             <div
               key={msg.id}
               className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
             >
               <div className="flex items-center gap-2 mb-1 px-1">
-                <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider flex items-center gap-1">
+                <span className="text-[10px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider flex items-center gap-1">
                   {msg.role === 'user' ? (
                     <>
-                      <User className="w-3 h-3 text-amber-700" /> You
+                      <User className="w-3 h-3 text-amber-700 dark:text-amber-400" /> You
                     </>
                   ) : (
                     <>
-                      <Bot className="w-3 h-3 text-emerald-800" /> Dom-I-Nately Clinical AI
+                      <Bot className="w-3 h-3 text-emerald-800 dark:text-emerald-400" /> Dom-I-Nately Clinical AI
                     </>
                   )}
                 </span>
-                <span className="text-[10px] text-stone-400 font-mono">{msg.timestamp}</span>
+                <span className="text-[10px] text-stone-400 dark:text-stone-500 font-mono">{msg.timestamp}</span>
               </div>
 
               <div
                 className={`max-w-[88%] sm:max-w-[80%] rounded-2xl p-4 text-xs sm:text-sm leading-relaxed shadow-2xs relative ${
                   msg.role === 'user'
-                    ? 'bg-stone-900 text-white rounded-tr-none'
-                    : 'bg-white text-stone-800 border border-stone-200/90 rounded-tl-none'
+                    ? 'bg-stone-900 dark:bg-emerald-900 text-white rounded-tr-none border border-transparent dark:border-emerald-700/60'
+                    : 'bg-white dark:bg-stone-900 text-stone-800 dark:text-stone-200 border border-stone-200/90 dark:border-stone-800 rounded-tl-none'
                 }`}
               >
                 {/* Message Text Formatting */}
@@ -218,8 +225,8 @@ I can answer your questions about:
 
                 {/* Grounding Citations */}
                 {msg.groundingChunks && msg.groundingChunks.length > 0 && (
-                  <div className="mt-3 pt-3 border-t border-stone-100 space-y-1.5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                  <div className="mt-3 pt-3 border-t border-stone-100 dark:border-stone-800 space-y-1.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 flex items-center gap-1">
                       <Globe className="w-3 h-3" /> Live Search Grounding Sources:
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -229,7 +236,7 @@ I can answer your questions about:
                           href={chunk.uri}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[10px] bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-200 px-2 py-1 rounded-md transition font-medium"
+                          className="inline-flex items-center gap-1 text-[10px] bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-900 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 px-2 py-1 rounded-md transition font-medium"
                         >
                           <span className="truncate max-w-[180px]">{chunk.title}</span>
                           <ExternalLink className="w-2.5 h-2.5 shrink-0" />
@@ -243,11 +250,11 @@ I can answer your questions about:
                 {msg.role === 'assistant' && (
                   <button
                     onClick={() => handleCopy(msg.id, msg.content)}
-                    className="absolute top-2.5 right-2.5 p-1 rounded hover:bg-stone-100 text-stone-400 hover:text-stone-700 transition"
+                    className="absolute top-2.5 right-2.5 p-1 rounded hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 transition"
                     title="Copy response"
                   >
                     {copiedId === msg.id ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     ) : (
                       <Copy className="w-3.5 h-3.5" />
                     )}
@@ -261,13 +268,13 @@ I can answer your questions about:
           {isLoading && (
             <div className="flex flex-col items-start">
               <div className="flex items-center gap-2 mb-1 px-1">
-                <span className="text-[10px] font-bold text-emerald-800 flex items-center gap-1">
-                  <Bot className="w-3 h-3 text-emerald-800" /> Clinical AI Analyzing PubMed & Google Search...
+                <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-400 flex items-center gap-1">
+                  <Bot className="w-3 h-3 text-emerald-800 dark:text-emerald-400" /> Clinical AI Analyzing PubMed & Google Search...
                 </span>
               </div>
-              <div className="bg-white p-4 rounded-2xl border border-stone-200 rounded-tl-none flex items-center gap-3">
-                <RefreshCw className="w-4 h-4 text-amber-600 animate-spin" />
-                <span className="text-xs text-stone-600 font-medium">
+              <div className="bg-white dark:bg-stone-900 p-4 rounded-2xl border border-stone-200 dark:border-stone-800 rounded-tl-none flex items-center gap-3">
+                <RefreshCw className="w-4 h-4 text-amber-600 dark:text-amber-400 animate-spin" />
+                <span className="text-xs text-stone-600 dark:text-stone-300 font-medium">
                   Synthesizing clinical trial parameters & real-time grounding data...
                 </span>
               </div>
@@ -278,9 +285,9 @@ I can answer your questions about:
         </div>
 
         {/* Quick Sample Prompts */}
-        <div className="p-3 bg-stone-100/80 border-t border-stone-200 shrink-0">
-          <p className="text-[10px] font-bold text-stone-500 uppercase tracking-wider mb-2 flex items-center gap-1">
-            <Info className="w-3 h-3 text-amber-700" /> Quick Clinical Queries:
+        <div className="p-3 bg-stone-100/80 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 shrink-0">
+          <p className="text-[10px] font-bold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-2 flex items-center gap-1">
+            <Info className="w-3 h-3 text-amber-700 dark:text-amber-400" /> Quick Clinical Queries:
           </p>
           <div className="flex overflow-x-auto space-x-2 custom-scrollbar pb-1">
             {samplePrompts.map((prompt, idx) => (
@@ -288,7 +295,7 @@ I can answer your questions about:
                 key={idx}
                 disabled={isLoading}
                 onClick={() => handleSend(prompt)}
-                className="text-[11px] bg-white hover:bg-emerald-950 hover:text-amber-300 text-stone-700 border border-stone-200 px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition shrink-0 disabled:opacity-50"
+                className="text-[11px] bg-white dark:bg-stone-950 hover:bg-emerald-950 dark:hover:bg-emerald-900 hover:text-amber-300 text-stone-700 dark:text-stone-300 border border-stone-200 dark:border-stone-800 px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition shrink-0 disabled:opacity-50"
               >
                 {prompt}
               </button>
@@ -297,7 +304,7 @@ I can answer your questions about:
         </div>
 
         {/* Input Control Area */}
-        <div className="p-4 bg-white border-t border-stone-200 shrink-0">
+        <div className="p-4 bg-white dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 shrink-0">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -311,12 +318,12 @@ I can answer your questions about:
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about clinical trials, dosages, or supplement mechanisms..."
               disabled={isLoading}
-              className="flex-1 bg-stone-50 border border-stone-200 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium text-stone-900 focus:outline-none focus:border-emerald-800 focus:bg-white transition"
+              className="flex-1 bg-stone-50 dark:bg-stone-950 border border-stone-200 dark:border-stone-700 rounded-2xl px-4 py-3 text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 placeholder:text-stone-400 dark:placeholder:text-stone-500 focus:outline-none focus:border-emerald-800 dark:focus:border-emerald-500 focus:bg-white dark:focus:bg-stone-900 transition"
             />
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="bg-emerald-950 hover:bg-emerald-900 disabled:bg-stone-300 text-amber-300 font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0"
+              className="bg-emerald-950 hover:bg-emerald-900 disabled:bg-stone-300 dark:disabled:bg-stone-800 dark:disabled:text-stone-500 text-amber-300 font-bold px-5 py-3 rounded-2xl text-xs sm:text-sm transition flex items-center gap-2 shrink-0"
             >
               <span>Ask AI</span>
               <Send className="w-4 h-4" />

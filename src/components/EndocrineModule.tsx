@@ -4,7 +4,11 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, Legend } f
 import { ShieldCheck, AlertTriangle, Activity, Dna, Info, ExternalLink } from 'lucide-react';
 import { IMAGE_ASSETS } from '../data/imageAssets';
 
-export const EndocrineModule: React.FC = () => {
+interface EndocrineModuleProps {
+  isDark?: boolean;
+}
+
+export const EndocrineModule: React.FC<EndocrineModuleProps> = ({ isDark = true }) => {
   const [daaDose, setDaaDose] = useState<3 | 6>(3);
 
   const testosteroneCompounds = CLINICAL_COMPOUNDS.filter(c => c.domain === 'Testosterone');
@@ -20,21 +24,21 @@ export const EndocrineModule: React.FC = () => {
   return (
     <section className="mb-16 space-y-12">
       {/* Section Header with Endocrine Image */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-2xs">
-        <div className="md:col-span-2 border-l-4 border-emerald-700 pl-4">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full mb-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs transition-colors">
+        <div className="md:col-span-2 border-l-4 border-emerald-700 dark:border-emerald-500 pl-4">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-3 py-1 rounded-full mb-2 border border-transparent dark:border-emerald-800/50">
             <ShieldCheck className="w-3.5 h-3.5" />
             Module II • Endocrine Modulation
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-stone-900 dark:text-stone-100">
             Serum Testosterone & Steroidogenesis Science
           </h2>
-          <p className="text-stone-600 text-base mt-2 max-w-3xl leading-relaxed">
+          <p className="text-stone-600 dark:text-stone-400 text-base mt-2 max-w-3xl leading-relaxed">
             Critical evaluation of commercial "T-boosters". While most herbal formulas fail to raise serum levels in healthy eugonadal men, specific standardized extracts demonstrate significant efficacy in stressed or deficient cohorts.
           </p>
         </div>
 
-        <div className="rounded-2xl overflow-hidden border border-stone-200 shadow-xs h-48 md:h-full max-h-56">
+        <div className="rounded-2xl overflow-hidden border border-stone-200 dark:border-stone-800 shadow-xs h-48 md:h-full max-h-56">
           <img 
             src={IMAGE_ASSETS.endocrineImg} 
             alt="Steroidogenesis and Testicular Leydig Cell Tissue Science" 
@@ -46,14 +50,14 @@ export const EndocrineModule: React.FC = () => {
 
       {/* Timeline Chart & Biological Summary */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200 shadow-xs">
+        <div className="lg:col-span-2 bg-white dark:bg-stone-900 p-6 sm:p-8 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-xs">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
             <div>
-              <h3 className="font-serif font-bold text-lg text-stone-900 flex items-center gap-2">
-                <Activity className="w-5 h-5 text-emerald-800" />
+              <h3 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100 flex items-center gap-2">
+                <Activity className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
                 <span>Serum Testosterone Trajectory (12-Week Clinical Trials)</span>
               </h3>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
                 Total serum testosterone (ng/dL) or relative free T index across standardized clinical cohorts.
               </p>
             </div>
@@ -62,13 +66,13 @@ export const EndocrineModule: React.FC = () => {
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={timelineData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                <XAxis dataKey="week" tick={{ fontSize: 12, fill: '#78716c' }} />
-                <YAxis domain={[300, 500]} tick={{ fontSize: 12, fill: '#78716c' }} />
+                <XAxis dataKey="week" tick={{ fontSize: 12, fill: isDark ? '#a8a29e' : '#78716c' }} />
+                <YAxis domain={[300, 500]} tick={{ fontSize: 12, fill: isDark ? '#a8a29e' : '#78716c' }} />
                 <Tooltip
                   content={({ active, payload, label }) => {
                     if (active && payload && payload.length) {
                       return (
-                        <div className="bg-stone-900 text-white p-3 rounded-xl shadow-lg text-xs space-y-1">
+                        <div className="bg-stone-900 dark:bg-stone-950 text-white p-3 rounded-xl shadow-lg border border-stone-700 text-xs space-y-1">
                           <p className="font-bold text-amber-300">{label}</p>
                           {payload.map((p, i) => (
                             <p key={i} style={{ color: p.color }}>
@@ -81,16 +85,16 @@ export const EndocrineModule: React.FC = () => {
                     return null;
                   }}
                 />
-                <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px' }} />
-                <Line type="monotone" dataKey="Ashwagandha" name="Ashwagandha (KSM-66)" stroke="#064e3b" strokeWidth={3} dot={{ r: 5 }} />
+                <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '10px', color: isDark ? '#d6d3d1' : '#44403c' }} />
+                <Line type="monotone" dataKey="Ashwagandha" name="Ashwagandha (KSM-66)" stroke={isDark ? '#10b981' : '#064e3b'} strokeWidth={3} dot={{ r: 5 }} />
                 <Line type="monotone" dataKey="FenugreekFreeT" name="Fenugreek Free T Index" stroke="#d97706" strokeWidth={3} dot={{ r: 5 }} />
-                <Line type="monotone" dataKey="TongkatAli" name="Tongkat Ali (Physta)" stroke="#2563eb" strokeWidth={2} strokeDasharray="3 3" dot={{ r: 4 }} />
-                <Line type="monotone" dataKey="Placebo" name="Placebo Control" stroke="#a8a29e" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="TongkatAli" name="Tongkat Ali (Physta)" stroke={isDark ? '#38bdf8' : '#2563eb'} strokeWidth={2} strokeDasharray="3 3" dot={{ r: 4 }} />
+                <Line type="monotone" dataKey="Placebo" name="Placebo Control" stroke={isDark ? '#78716c' : '#a8a29e'} strokeWidth={2} dot={{ r: 3 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
 
-          <p className="text-xs text-stone-500 mt-4 pt-4 border-t border-stone-100 italic">
+          <p className="text-xs text-stone-500 dark:text-stone-400 mt-4 pt-4 border-t border-stone-100 dark:border-stone-800 italic">
             Primary Data Sources: Am J Mens Health (PMID: 30854977) • Phytotherapy Res (PMID: 32048710) • JISSN (PMID: 23754792).
           </p>
         </div>
@@ -211,45 +215,45 @@ export const EndocrineModule: React.FC = () => {
         {testosteroneCompounds.map((compound) => (
           <div
             key={compound.id}
-            className="bg-white p-6 rounded-3xl border border-stone-200 shadow-2xs hover:shadow-md hover:border-emerald-700/50 transition group flex flex-col justify-between"
+            className="bg-white dark:bg-stone-900 p-6 rounded-3xl border border-stone-200 dark:border-stone-800 shadow-2xs hover:shadow-md hover:border-emerald-700/50 dark:hover:border-emerald-600/60 transition group flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-2 mb-3">
-                <h4 className="font-serif font-bold text-lg text-stone-900 group-hover:text-emerald-900 transition leading-snug">
+                <h4 className="font-serif font-bold text-lg text-stone-900 dark:text-stone-100 group-hover:text-emerald-900 dark:group-hover:text-emerald-300 transition leading-snug">
                   {compound.name}
                 </h4>
                 <span className={`text-[10px] font-bold px-2.5 py-1 rounded-full uppercase shrink-0 ${
                   compound.evidenceGrade === 'High'
-                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                    ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700/50'
                     : compound.evidenceGrade === 'Moderate'
-                    ? 'bg-amber-100 text-amber-800 border border-amber-200'
-                    : 'bg-red-100 text-red-800 border border-red-200'
+                    ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700/50'
+                    : 'bg-red-100 dark:bg-red-950/80 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-700/50'
                 }`}>
                   {compound.evidenceGrade} Evidence
                 </span>
               </div>
 
-              <div className="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-100 mb-3">
-                Evaluated Dose: <span className="text-stone-900 font-mono">{compound.evaluatedDose}</span>
+              <div className="text-xs font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 px-3 py-1.5 rounded-xl border border-emerald-100 dark:border-emerald-800/50 mb-3">
+                Evaluated Dose: <span className="text-stone-900 dark:text-stone-100 font-mono">{compound.evaluatedDose}</span>
               </div>
 
-              <p className="text-xs text-stone-600 mb-3 leading-relaxed">
-                <strong className="text-stone-800">Mechanism:</strong> {compound.mechanism}
+              <p className="text-xs text-stone-600 dark:text-stone-400 mb-3 leading-relaxed">
+                <strong className="text-stone-800 dark:text-stone-200">Mechanism:</strong> {compound.mechanism}
               </p>
 
-              <div className="bg-stone-50 p-3 rounded-xl border border-stone-100 text-xs text-stone-700 mb-3">
-                <strong className="text-emerald-900 block mb-0.5">Clinical Outcome:</strong>
+              <div className="bg-stone-50 dark:bg-stone-950/70 p-3 rounded-xl border border-stone-100 dark:border-stone-800 text-xs text-stone-700 dark:text-stone-300 mb-3">
+                <strong className="text-emerald-900 dark:text-emerald-400 block mb-0.5">Clinical Outcome:</strong>
                 {compound.metaResult}
               </div>
             </div>
 
-            <div className="pt-3 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+            <div className="pt-3 border-t border-stone-100 dark:border-stone-800 flex items-center justify-between text-[11px] text-stone-500 dark:text-stone-400">
               <span>{compound.keyTrial}</span>
               <a
                 href={`https://pubmed.ncbi.nlm.nih.gov/${compound.pmid}/`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-emerald-800 hover:text-emerald-950 font-bold flex items-center gap-1 hover:underline"
+                className="font-mono text-emerald-800 dark:text-emerald-400 hover:text-emerald-950 dark:hover:text-emerald-300 font-bold flex items-center gap-1 hover:underline"
               >
                 PMID: {compound.pmid} <ExternalLink className="w-3 h-3" />
               </a>

@@ -2,6 +2,8 @@ import React from 'react';
 import { ExternalLink, Globe, ShieldCheck, Activity, BarChart3, Calculator, Sparkles, FileText, ArrowRight } from 'lucide-react';
 
 export const VitalStatsPortalModule: React.FC = () => {
+  const portalUrl = `${import.meta.env.BASE_URL}vitalstats_portal.html`;
+
   return (
     <section className="mb-16 space-y-8">
       {/* Portal Header Banner */}
@@ -24,7 +26,7 @@ export const VitalStatsPortalModule: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-3">
               <a
-                href="/vitalstats_portal.html"
+                href={portalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-xs transition shadow-md"
@@ -87,9 +89,9 @@ export const VitalStatsPortalModule: React.FC = () => {
             </h2>
           </div>
           <div className="flex items-center gap-3 text-xs font-mono">
-            <span className="text-slate-400 hidden sm:inline">URL: /vitalstats_portal.html</span>
+            <span className="text-slate-400 hidden sm:inline">URL: ./vitalstats_portal.html</span>
             <a
-              href="/vitalstats_portal.html"
+              href={portalUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1 underline"
@@ -102,7 +104,7 @@ export const VitalStatsPortalModule: React.FC = () => {
 
         <div className="w-full h-[900px] rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-inner">
           <iframe
-            src="/vitalstats_portal.html"
+            src={portalUrl}
             title="VitalStats Clinical Supplement Analytics Portal"
             className="w-full h-full border-0"
           />

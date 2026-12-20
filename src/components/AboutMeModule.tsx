@@ -254,10 +254,10 @@ export const AboutMeModule: React.FC = () => {
       </div>
 
       {/* Filter Tabs for Subsections */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-4">
         <div className="flex items-center gap-2">
-          <Layers className="w-5 h-5 text-emerald-800" />
-          <h2 className="text-lg font-serif font-bold text-stone-900">
+          <Layers className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
+          <h2 className="text-lg font-serif font-bold text-stone-900 dark:text-stone-100">
             About Nathaniel Mina • Overview & Subsections
           </h2>
         </div>
@@ -267,8 +267,8 @@ export const AboutMeModule: React.FC = () => {
             onClick={() => setActiveSubTab('all')}
             className={`px-4 py-2 rounded-xl transition font-bold ${
               activeSubTab === 'all'
-                ? 'bg-stone-900 text-white shadow-sm'
-                : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
+                ? 'bg-stone-900 dark:bg-amber-500 text-white dark:text-stone-950 shadow-sm'
+                : 'bg-stone-100 dark:bg-stone-900 text-stone-600 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-800 border border-transparent dark:border-stone-800'
             }`}
           >
             All Subsections
@@ -278,7 +278,7 @@ export const AboutMeModule: React.FC = () => {
             className={`px-4 py-2 rounded-xl transition font-bold flex items-center gap-1.5 ${
               activeSubTab === 'socials'
                 ? 'bg-purple-700 text-white shadow-sm'
-                : 'bg-purple-50 text-purple-800 hover:bg-purple-100'
+                : 'bg-purple-50 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 hover:bg-purple-100 dark:hover:bg-purple-900/60 border border-transparent dark:border-purple-800/50'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -289,7 +289,7 @@ export const AboutMeModule: React.FC = () => {
             className={`px-4 py-2 rounded-xl transition font-bold flex items-center gap-1.5 ${
               activeSubTab === 'tech'
                 ? 'bg-emerald-800 text-white shadow-sm'
-                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-transparent dark:border-emerald-800/50'
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
@@ -375,47 +375,47 @@ export const AboutMeModule: React.FC = () => {
       {(activeSubTab === 'all' || activeSubTab === 'tech') && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* AI Engineering & Systems */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-2xs space-y-5">
+          <div className="bg-white dark:bg-stone-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-900">
-                <Globe className="w-5 h-5 text-emerald-800" />
+              <div className="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-center text-emerald-900 dark:text-emerald-300">
+                <Globe className="w-5 h-5 text-emerald-800 dark:text-emerald-400" />
               </div>
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] font-mono font-bold uppercase text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/70 px-2.5 py-0.5 rounded-full border border-emerald-200 dark:border-emerald-800/60">
                   Technology Platform
                 </span>
-                <h2 className="text-xl font-serif font-bold text-stone-900">
+                <h2 className="text-xl font-serif font-bold text-stone-900 dark:text-stone-100">
                   AI Tech & Other Technology
                 </h2>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-              I build AI technology and software solutions hosted at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-bold underline">www.purecomp.net</a>. As an AI engineer and entrepreneur, I design intelligent applications, software architectures, natural language processing pipelines, and web systems.
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
+              I build AI technology and software solutions hosted at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 dark:text-emerald-400 font-bold underline">www.purecomp.net</a>. As an AI engineer and entrepreneur, I design intelligent applications, software architectures, natural language processing pipelines, and web systems.
             </p>
 
-            <div className="space-y-2.5 pt-2 border-t border-stone-100 text-xs">
-              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="space-y-2.5 pt-2 border-t border-stone-100 dark:border-stone-800 text-xs">
+              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 dark:bg-stone-950/70 border border-stone-100 dark:border-stone-800">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-stone-900 block font-semibold">AI Engineering & Intelligent Systems</strong>
-                  <span className="text-stone-500">LLM integration, AI agent workflows, and automated reasoning pipelines.</span>
+                  <strong className="text-stone-900 dark:text-stone-100 block font-semibold">AI Engineering & Intelligent Systems</strong>
+                  <span className="text-stone-500 dark:text-stone-400">LLM integration, AI agent workflows, and automated reasoning pipelines.</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 dark:bg-stone-950/70 border border-stone-100 dark:border-stone-800">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-stone-900 block font-semibold">Software Architecture & Web Engineering</strong>
-                  <span className="text-stone-500">Full-stack React, TypeScript, Node.js servers, microservices, and databases.</span>
+                  <strong className="text-stone-900 dark:text-stone-100 block font-semibold">Software Architecture & Web Engineering</strong>
+                  <span className="text-stone-500 dark:text-stone-400">Full-stack React, TypeScript, Node.js servers, microservices, and databases.</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 border border-stone-100">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 p-3 rounded-2xl bg-stone-50 dark:bg-stone-950/70 border border-stone-100 dark:border-stone-800">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-stone-900 block font-semibold">PureComp Technology Hub</strong>
-                  <span className="text-stone-500">Explore engineering tools and systems hosted at www.purecomp.net.</span>
+                  <strong className="text-stone-900 dark:text-stone-100 block font-semibold">PureComp Technology Hub</strong>
+                  <span className="text-stone-500 dark:text-stone-400">Explore engineering tools and systems hosted at www.purecomp.net.</span>
                 </div>
               </div>
             </div>
@@ -425,7 +425,7 @@ export const AboutMeModule: React.FC = () => {
                 href="https://www.purecomp.net"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-emerald-950 hover:bg-emerald-900 text-amber-300 font-bold px-5 py-3 rounded-2xl text-xs transition shadow-sm w-full justify-center"
+                className="inline-flex items-center gap-2 bg-emerald-950 hover:bg-emerald-900 text-amber-300 border border-emerald-800/60 font-bold px-5 py-3 rounded-2xl text-xs transition shadow-sm w-full justify-center"
               >
                 <Globe className="w-4 h-4" />
                 <span>Visit PureComp Platform (www.purecomp.net)</span>
@@ -435,44 +435,44 @@ export const AboutMeModule: React.FC = () => {
           </div>
 
           {/* Business & Creative Pursuits */}
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-2xs space-y-5">
+          <div className="bg-white dark:bg-stone-900 rounded-3xl p-6 sm:p-8 border border-stone-200 dark:border-stone-800 shadow-2xs space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-center text-purple-900">
-                <Sparkles className="w-5 h-5 text-purple-800" />
+              <div className="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800/60 flex items-center justify-center text-purple-900 dark:text-purple-300">
+                <Sparkles className="w-5 h-5 text-purple-800 dark:text-purple-400" />
               </div>
               <div>
-                <span className="text-[10px] font-mono font-bold uppercase text-purple-800 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">
+                <span className="text-[10px] font-mono font-bold uppercase text-purple-800 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/70 px-2.5 py-0.5 rounded-full border border-purple-200 dark:border-purple-800/60">
                   Multidisciplinary Focus
                 </span>
-                <h2 className="text-xl font-serif font-bold text-stone-900">
+                <h2 className="text-xl font-serif font-bold text-stone-900 dark:text-stone-100">
                   Learner, Teacher, Entrepreneur & Musician
                 </h2>
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
               Beyond software engineering, I am passionate about lifelong learning, teaching technology concepts, business innovation, content creation, and music production.
             </p>
 
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-1">
-                <span className="font-bold text-purple-950 block">Learner & Teacher</span>
-                <span className="text-stone-500 text-[11px] leading-snug block">Continuous skill acquisition & educational tutorials.</span>
+              <div className="p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-1">
+                <span className="font-bold text-purple-950 dark:text-purple-200 block">Learner & Teacher</span>
+                <span className="text-stone-500 dark:text-stone-400 text-[11px] leading-snug block">Continuous skill acquisition & educational tutorials.</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-1">
-                <span className="font-bold text-purple-950 block">Entrepreneur</span>
-                <span className="text-stone-500 text-[11px] leading-snug block">Building technology businesses & venture concepts.</span>
+              <div className="p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-1">
+                <span className="font-bold text-purple-950 dark:text-purple-200 block">Entrepreneur</span>
+                <span className="text-stone-500 dark:text-stone-400 text-[11px] leading-snug block">Building technology businesses & venture concepts.</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-1">
-                <span className="font-bold text-purple-950 block">Content Creator</span>
-                <span className="text-stone-500 text-[11px] leading-snug block">Short & long-form video content on AI & tech.</span>
+              <div className="p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-1">
+                <span className="font-bold text-purple-950 dark:text-purple-200 block">Content Creator</span>
+                <span className="text-stone-500 dark:text-stone-400 text-[11px] leading-snug block">Short & long-form video content on AI & tech.</span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-purple-50/50 border border-purple-100 space-y-1">
-                <span className="font-bold text-purple-950 block">Musician</span>
-                <span className="text-stone-500 text-[11px] leading-snug block">Music composition, audio production, and artistry.</span>
+              <div className="p-3.5 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/50 space-y-1">
+                <span className="font-bold text-purple-950 dark:text-purple-200 block">Musician</span>
+                <span className="text-stone-500 dark:text-stone-400 text-[11px] leading-snug block">Music composition, audio production, and artistry.</span>
               </div>
             </div>
 
@@ -493,17 +493,17 @@ export const AboutMeModule: React.FC = () => {
       )}
 
       {/* General Footer Links Banner */}
-      <div className="bg-amber-50/80 border border-amber-200/90 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-amber-50/80 dark:bg-stone-900 border border-amber-200/90 dark:border-amber-800/40 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 uppercase tracking-wider">
-            <Terminal className="w-4 h-4 text-amber-700" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
+            <Terminal className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             <span>Connect & Explore</span>
           </div>
-          <h3 className="text-xl font-serif font-bold text-stone-900">
+          <h3 className="text-xl font-serif font-bold text-stone-900 dark:text-stone-100">
             Explore Nathaniel Mina's Web Ecosystem
           </h3>
-          <p className="text-xs text-stone-600 max-w-2xl leading-relaxed">
-            Visit my central technology portal at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 font-bold underline">www.purecomp.net</a>, my all-in-one link-in-bio & about me hub at <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="text-purple-900 font-bold underline">nate-mina.github.io/Portfolio-CV</a>, or my GitHub repository at <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-stone-900 font-bold underline">github.com/Nate-Mina</a>.
+          <p className="text-xs text-stone-600 dark:text-stone-400 max-w-2xl leading-relaxed">
+            Visit my central technology portal at <a href="https://www.purecomp.net" target="_blank" rel="noopener noreferrer" className="text-emerald-900 dark:text-emerald-400 font-bold underline">www.purecomp.net</a>, my all-in-one link-in-bio & about me hub at <a href="https://nate-mina.github.io/Portfolio-CV/" target="_blank" rel="noopener noreferrer" className="text-purple-900 dark:text-purple-300 font-bold underline">nate-mina.github.io/Portfolio-CV</a>, or my GitHub repository at <a href="https://github.com/Nate-Mina" target="_blank" rel="noopener noreferrer" className="text-stone-900 dark:text-amber-300 font-bold underline">github.com/Nate-Mina</a>.
           </p>
         </div>
 

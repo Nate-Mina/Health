@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { BiologicalCascades } from './components/BiologicalCascades';
@@ -19,6 +19,33 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [isProtocolModalOpen, setIsProtocolModalOpen] = useState<boolean>(false);
   const [isGeminiChatbotOpen, setIsGeminiChatbotOpen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Ignore storage write errors in restricted browsing contexts
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const isDark = theme === 'dark';
 
   const handleTabChange = (tab: string) => {
     setActiveTab(tab);
@@ -26,13 +53,15 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-stone-900 flex flex-col font-sans selection:bg-amber-200 selection:text-stone-900 custom-scrollbar relative">
+    <div className="min-h-screen bg-[#FAF8F5] text-stone-900 dark:bg-stone-950 dark:text-stone-100 flex flex-col font-sans selection:bg-amber-200 selection:text-stone-900 custom-scrollbar relative transition-colors duration-200">
       {/* Sticky Top Header */}
       <Header 
         activeTab={activeTab} 
         setActiveTab={handleTabChange}
         openProtocolModal={() => setIsProtocolModalOpen(true)}
         openGeminiChatbot={() => setIsGeminiChatbotOpen(true)}
+        theme={theme}
+        toggleTheme={toggleTheme}
       />
 
       {/* Main Content Area */}
@@ -46,9 +75,9 @@ export default function App() {
               openGeminiChatbot={() => setIsGeminiChatbotOpen(true)}
             />
             <BiologicalCascades />
-            <VascularEdModule />
-            <EndocrineModule />
-            <HypertrophyModule />
+            <VascularEdModule isDark={isDark} />
+            <EndocrineModule isDark={isDark} />
+            <HypertrophyModule isDark={isDark} />
             <SafetyModule />
             <MedicalDisclaimerSection />
             <BibliographySection />
@@ -65,7 +94,7 @@ export default function App() {
 
         {activeTab === 'ed' && (
           <>
-            <VascularEdModule />
+            <VascularEdModule isDark={isDark} />
             <BiologicalCascades />
             <MedicalDisclaimerSection />
             <BibliographySection />
@@ -74,7 +103,7 @@ export default function App() {
 
         {activeTab === 'endocrine' && (
           <>
-            <EndocrineModule />
+            <EndocrineModule isDark={isDark} />
             <BiologicalCascades />
             <MedicalDisclaimerSection />
             <BibliographySection />
@@ -83,7 +112,7 @@ export default function App() {
 
         {activeTab === 'fitness' && (
           <>
-            <HypertrophyModule />
+            <HypertrophyModule isDark={isDark} />
             <MedicalDisclaimerSection />
             <BibliographySection />
           </>
